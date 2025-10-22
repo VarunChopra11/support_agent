@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+requests
+markdown-it-py
+openai
+pymongo
+tiktoken
+discord.py
+
