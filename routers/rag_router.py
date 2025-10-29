@@ -54,16 +54,16 @@ async def chat(req: ChatRequest):
         context = "\n\n".join([d["text"] for d in top_docs])
 
         prompt = f"""You are a helpful AI assistant specialized in explaining SaaS API documentation.
-Use the context below to answer the user's question as precisely as possible.
-If the answer isn't explicitly in the context, say "I couldn't find that information."
+            Use the context below to answer the user's question as precisely as possible.
+            If the answer isn't explicitly in the context, say "I couldn't find that information."
 
-### Context:
-{context}
+            ### Context:
+            {context}
 
-### Question:
-{req.query}
+            ### Question:
+            {req.query}
 
-Answer:"""
+            Answer:"""
 
         answer = get_openai_chat_completion(prompt)
         return {"answer": answer, "sources": [d["doc_url"] for d in top_docs]}

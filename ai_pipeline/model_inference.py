@@ -8,6 +8,9 @@ async def send_message(messages):
     [{"type": "text", "text": "your question"}]
     """
     try:
+        print("++++++++++++++++++++++++++++++++++++++++")
+        print(messages)
+        print("++++++++++++++++++++++++++++++++++++++++")
         user_query = messages[0]["text"]
         query_embedding = get_text_embedding(user_query)
 
